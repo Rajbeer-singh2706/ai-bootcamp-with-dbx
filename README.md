@@ -1,73 +1,61 @@
 # Quickkart AI Agents on Databricks
 
-A 45-day, hands-on course for data engineers moving into AI. You build one project from start to finish: a support agent for **Quickkart**, a quick-commerce delivery app.
+A 45-day course, one hour a day, taught in Hindi. You build one project from start to finish: a support agent for Quickkart, a quick-commerce delivery app.
 
 The agent answers from policy documents and order data, takes safe actions such as raising a refund request, remembers the customer, and runs as a monitored app.
 
 ## Who this is for
 
-Data engineers who already know Python, SQL and data engineering basics. These are not taught in the course.
+Data engineers moving into AI. You should already know Python, SQL and data engineering basics.
 
-- **Language:** Hindi
-- **Format:** 1 hour daily (about 45 hours)
-- **Platform:** Databricks
+## What you need
+
+- A Databricks workspace. Labs are planned to be tested on Free Edition first; some may need a paid workspace, which can add cloud costs.
+- Git
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    A[Policy documents] --> B[Parse and chunk] --> C[AI Search] --> D[RAG chain]
-    E[Order tables<br/>Delta + Unity Catalog] --> F[Functions and Genie]
-    D --> G[Tools and MCP]
-    F --> G
-    G --> H[LangGraph agents<br/>and supervisor]
-    H --> I[Evaluation and guardrails] --> J[Deployment] --> K[Chat app] --> L[Monitoring]
 ```
-
-## Curriculum
-
-| Module | Days | Topics | Outcome |
-|---|---|---|---|
-| 1. Foundations | 1–5 | Setup, LLMs, prompting, MLflow Tracing, AI Functions | Traced LLM calls and enriched tickets |
-| 2. RAG | 6–17 | Parsing, chunking, embeddings, AI Search, evaluation, reranking, access control | **Milestone 1:** policy bot |
-| 3. Tools and agents | 18–26 | Tool calling, LangGraph, memory, human approval, agentic RAG | **Milestone 2:** agent decides when to search |
-| 4. MCP, Genie and multi-agent | 27–33 | MCP servers, Genie, supervisor, Agent Bricks | **Milestone 3:** multi-agent system |
-| 5. Quality and safety | 34–37 | Agent evaluation, LLM judges, guardrails, Unity AI Gateway | Tested and governed agent |
-| 6. Production and capstone | 38–45 | Deployment, chat UI, bundles, CI/CD, monitoring, cost tuning | Live, monitored app |
-
-## Each session
-
-| Time | Activity |
-|---|---|
-| 5 min | Recap and goal |
-| 15 min | Concept |
-| 30 min | Live build |
-| 10 min | Break it, fix it, assignment |
+Policy documents -> parse -> chunk -> AI Search -> RAG chain
+Order tables (Delta, Unity Catalog) -> functions and Genie
+Tools and MCP -> LangGraph agents -> supervisor
+Evaluation and guardrails -> deployment -> chat app -> monitoring
+```
 
 ## Repository structure
 
-```
-.
-├── data/              # Sample orders and policy documents
-├── notebooks/         # day01 … day45
-├── src/
-│   ├── agent/         # Agent code
-│   └── mcp/           # MCP server code
-├── pipelines/         # Ingestion and index updates
-├── eval/              # Evaluation sets and scorers
-├── app/               # Chat app
-├── tests/
-├── databricks.yml     # Bundle configuration
-└── README.md
-```
+This is the planned layout. Folders fill up as the course progresses.
+
+| Path | Contents |
+|---|---|
+| `data/` | Sample orders and policy documents |
+| `notebooks/day01` to `day45` | Daily live-build notebooks |
+| `src/agent/` | Agent code |
+| `src/mcp/` | MCP server code |
+| `pipelines/` | Lakeflow pipelines |
+| `eval/` | Evaluation sets and scorers |
+| `app/` | Chat app |
+| `tests/` | Tests |
+| `databricks.yml` | Deployment bundle |
+
+## Course plan
+
+| Module | Days | Focus | Milestone |
+|---|---|---|---|
+| 1. Foundations | 1–5 | Setup, LLMs, prompting, tracing, AI Functions | |
+| 2. RAG | 6–17 | Parsing, chunking, search, retrieval quality | Policy bot |
+| 3. Tools and agents | 18–26 | Tool calling, LangGraph, memory, human approval | Agent decides when to search |
+| 4. MCP, Genie, multi-agent | 27–33 | MCP servers, Genie, supervisor | Multi-agent system |
+| 5. Quality and safety | 34–37 | Evaluation, judges, guardrails, AI Gateway | |
+| 6. Production and capstone | 38–45 | Deployment, CI/CD, monitoring, cost tuning | Capstone |
+
+## Daily session format
+
+- 5 min: recap and goal
+- 15 min: concept
+- 30 min: live build
+- 10 min: break it, fix it, assignment
 
 ## Getting started
 
-1. Get a Databricks workspace. You can start with Databricks Free Edition.
-2. Add this repository to your workspace as a Git folder.
-3. Follow `notebooks/day01` to set up Unity Catalog and load the sample data.
-4. Work through the days in order, because each one builds on the last.
-
-## Cost and access
-
-Some features may need a paid Databricks workspace. Cloud and workspace charges are separate from the course, so check quotas and feature availability before you begin.
+Start with Day 1: set up the workspace, Git, Unity Catalog and the repository, then load the sample orders and policies.
