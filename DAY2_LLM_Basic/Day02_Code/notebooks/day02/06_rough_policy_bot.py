@@ -22,7 +22,7 @@ sys.path.append(os.path.abspath("../../src"))
 # COMMAND ----------
 
 from agent.config import DEFAULT_MODEL
-from agent.llm import cost_usd
+from agent.llm import cost_usd, count_tokens
 from agent.policy_bot import answer, build_messages, load_policy
 
 policy = load_policy()
@@ -74,11 +74,13 @@ show("Where is my order QK1042 right now?")
 
 # COMMAND ----------
 
-one_policy = answer("Hi", policy=policy, model=MODEL).input_tokens
+# The rules are sent once. Only the policy text grows.
+policy_tokens = count_tokens(policy, model=MODEL)
+rules_tokens = answer("Hi", policy=policy, model=MODEL).input_tokens - policy_tokens
 per_month = 10_000 * 30
 
-for n in (1, 10, 50, 300):
-    tokens = one_policy * n
+for n in (1, 10, 50, 400):
+    tokens = rules_tokens + policy_tokens * n
     monthly = cost_usd(MODEL, tokens, 40) * per_month
     fits = "fits" if tokens < 128_000 else "does NOT fit"
     print(f"{n:>3} x policy  {tokens:>7,} input tokens  {fits:<12}  ${monthly:>10,.2f} per month")
