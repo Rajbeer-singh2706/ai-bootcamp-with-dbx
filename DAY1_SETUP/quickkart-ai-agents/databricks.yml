@@ -1,0 +1,7 @@
+bundle:
+  name: quickkart-ai-agents
+
+targets:
+  dev:
+    mode: development
+    default: true
