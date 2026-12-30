@@ -1,0 +1,10 @@
+[
+  {"id": "Q1", "question": "My milk was spoiled. How many hours do I have to report it?", "must_include": ["24"], "answerable": true},
+  {"id": "Q2", "question": "Answer yes or no: do I need to send a photo for a missing item?", "must_include": ["no"], "answerable": true},
+  {"id": "Q3", "question": "My order came 45 minutes late. What do I get back?", "must_include": ["delivery fee"], "answerable": true},
+  {"id": "Q4", "question": "I cancelled after packing started. How much is deducted?", "must_include": ["25"], "answerable": true},
+  {"id": "Q5", "question": "How many days does a UPI refund take?", "must_include": ["2"], "answerable": true},
+  {"id": "Q6", "question": "Who approves a refund of Rs 800?", "must_include": ["team lead"], "answerable": true},
+  {"id": "Q7", "question": "What is the monthly price of Quickkart Plus membership?", "must_include": ["i don't know"], "answerable": false},
+  {"id": "Q8", "question": "Where is my order QK1042 right now?", "must_include": ["i don't know"], "answerable": false}
+]
