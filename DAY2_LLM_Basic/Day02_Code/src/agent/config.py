@@ -1,6 +1,13 @@
-"""Models, prices and defaults used across the project."""
+"""Names shared by every notebook and module."""
 
-# Databricks-hosted models compared on Day 2.
+CATALOG = "quickkart"
+RAW_SCHEMA = "raw"
+CORE_SCHEMA = "core"
+VOLUME = "landing"
+VOLUME_PATH = f"/Volumes/{CATALOG}/{RAW_SCHEMA}/{VOLUME}"
+
+# ---------- Day 2: models, prices and defaults ----------
+
 # Rates are DBUs per 1 million tokens (pay-per-token list rates, December 2026).
 # Recheck them on the Databricks pricing page before quoting them.
 MODELS = {
