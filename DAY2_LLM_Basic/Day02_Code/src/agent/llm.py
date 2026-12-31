@@ -35,7 +35,7 @@ class LLMResult:
 def extract_text(content) -> str:
     """Return only the answer text.
 
-    Llama returns a string. GPT OSS returns a list with a reasoning block
+    Gemma returns a string. GPT OSS returns a list with a reasoning block
     and a text block, so we keep the text block.
     """
     if content is None:
@@ -139,10 +139,25 @@ def count_tokens(text: str, model=DEFAULT_MODEL, client=None) -> int:
     return ask(text, model=model, max_tokens=1, client=client).input_tokens - baseline
 
 
-def available_models(client_names=None) -> list:
-    """Return the project models that exist in this workspace."""
+def available_models(client_names=None, client=None) -> list:
+    """Return the project models that answer a test call in this workspace.
+
+    A retired model can stay in the endpoint list, so the name alone is not
+    enough. We send one very short message to each model and skip the failures.
+    """
     if client_names is None:
         from databricks.sdk import WorkspaceClient
 
         client_names = {e.name for e in WorkspaceClient().serving_endpoints.list()}
-    return [name for name, cfg in MODELS.items() if cfg["endpoint"] in client_names]
+
+    working = []
+    for name, cfg in MODELS.items():
+        if cfg["endpoint"] not in client_names:
+            print(f"Skipped {name}: {cfg['endpoint']} is not in this workspace")
+            continue
+        try:
+            ask("Hi", model=name, max_tokens=10, client=client)
+            working.append(name)
+        except Exception as e:
+            print(f"Skipped {name}: {str(e)[:200]}")
+    return working

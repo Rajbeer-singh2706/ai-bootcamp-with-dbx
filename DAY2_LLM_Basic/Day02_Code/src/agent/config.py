@@ -11,10 +11,10 @@ VOLUME_PATH = f"/Volumes/{CATALOG}/{RAW_SCHEMA}/{VOLUME}"
 # Rates are DBUs per 1 million tokens (pay-per-token list rates, December 2026).
 # Recheck them on the Databricks pricing page before quoting them.
 MODELS = {
-    "llama-8b": {
-        "endpoint": "databricks-meta-llama-3-1-8b-instruct",
+    "gemma-12b": {
+        "endpoint": "databricks-gemma-3-12b",
         "input_dbu": 2.143,
-        "output_dbu": 6.429,
+        "output_dbu": 7.143,
         "reasoning": False,
     },
     "gpt-oss-20b": {
@@ -31,7 +31,7 @@ MODELS = {
     },
 }
 
-DEFAULT_MODEL = "gpt-oss-20b"
+DEFAULT_MODEL = "gemma-12b"
 
 # List price of one DBU in US dollars. It changes by cloud, region and contract.
 DBU_PRICE_USD = 0.07

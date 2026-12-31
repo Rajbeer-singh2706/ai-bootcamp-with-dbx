@@ -25,7 +25,7 @@ from agent.llm import ask
 
 
 def repeat(prompt, temperature, times=5):
-    answers = [ask(prompt, temperature=temperature, max_tokens=60).text for _ in range(times)]
+    answers = [ask(prompt, temperature=temperature, max_tokens=200).text for _ in range(times)]
     print(f"temperature={temperature}: {len(set(answers))} different answers out of {times}")
     for a in answers:
         print("  -", a)

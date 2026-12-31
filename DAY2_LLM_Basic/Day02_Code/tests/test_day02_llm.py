@@ -47,7 +47,7 @@ def test_cost_uses_both_rates():
 
 def test_reasoning_effort_only_for_reasoning_models():
     client = FakeClient()
-    llm.ask("hi", model="llama-8b", client=client)
+    llm.ask("hi", model="gemma-12b", client=client)
     llm.ask("hi", model="gpt-oss-20b", client=client)
     assert "reasoning_effort" not in client.requests[0]
     assert client.requests[1]["reasoning_effort"] == "low"
@@ -82,7 +82,7 @@ def test_failed_call_is_counted_and_blocks_the_model():
             raise RuntimeError("rate limit")
 
     q = [{"id": "Q1", "question": "x", "must_include": ["24"]}]
-    s = compare.summarize(compare.run_comparison(["llama-8b"], q, "policy", client=Broken()))
+    s = compare.summarize(compare.run_comparison(["gemma-12b"], q, "policy", client=Broken()))
     assert s[0]["failed_calls"] == 1
     assert compare.pick_model(s, min_correct=0, max_latency_s=9) is None
 
@@ -97,7 +97,18 @@ def test_pick_model_takes_cheapest_that_passes():
 
 
 def test_available_models_skips_missing():
-    assert llm.available_models({"databricks-gpt-oss-20b"}) == ["gpt-oss-20b"]
+    assert llm.available_models({"databricks-gpt-oss-20b"}, client=FakeClient()) == ["gpt-oss-20b"]
+
+
+def test_available_models_skips_retired():
+    class Retired(FakeClient):
+        def create(self, **request):
+            if "gemma" in request["model"]:
+                raise RuntimeError("This endpoint is deprecated")
+            return super().create(**request)
+
+    names = {cfg["endpoint"] for cfg in llm.MODELS.values()}
+    assert llm.available_models(names, client=Retired()) == ["gpt-oss-20b", "gpt-oss-120b"]
 
 
 def test_question_file_is_valid():

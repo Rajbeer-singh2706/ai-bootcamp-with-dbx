@@ -26,10 +26,14 @@ sys.path.append(os.path.abspath("../../src"))
 
 # COMMAND ----------
 
+from agent.config import DEFAULT_MODEL, MODELS
 from agent.llm import available_models
 
 models = available_models()
 print("Available:", models)
+
+if DEFAULT_MODEL not in models:
+    print(f"Change DEFAULT_MODEL in src/agent/config.py. {DEFAULT_MODEL} does not work here.")
 
 # COMMAND ----------
 
@@ -43,7 +47,7 @@ from databricks_openai import DatabricksOpenAI
 client = DatabricksOpenAI()
 
 response = client.chat.completions.create(
-    model="databricks-gpt-oss-20b",
+    model=MODELS[DEFAULT_MODEL]["endpoint"],
     messages=[
         {"role": "system", "content": "You are a helpful assistant for Quickkart."},
         {"role": "user", "content": "In one sentence, what is quick commerce?"},
