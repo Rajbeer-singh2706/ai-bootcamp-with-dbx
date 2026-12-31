@@ -1,0 +1,22 @@
+DAY1
+-----
+
+Day2 
+----
+Q) WHere to check the cost? - 
+	A) free edition not there 
+Q) what is purpose of databricks-openai
+Q) Where to how many request i have raised to that model in Dbx?
+Q) Why we have divided 1000000 in llm.py/cost_usd method()
+
+-> Counttoken()
+
+
+Notepad 
+--------
+whenever codebase changes in another folder which we have imported need to 
+restartPyhon()
+
+to Students
+--------------
+Aap aur kyaa expect karte hai, i will add that into this course 

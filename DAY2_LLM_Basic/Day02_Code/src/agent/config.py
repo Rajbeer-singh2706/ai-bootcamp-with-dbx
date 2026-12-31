@@ -31,7 +31,7 @@ MODELS = {
     },
 }
 
-DEFAULT_MODEL = "llama-8b"
+DEFAULT_MODEL = "gpt-oss-20b"
 
 # List price of one DBU in US dollars. It changes by cloud, region and contract.
 DBU_PRICE_USD = 0.07

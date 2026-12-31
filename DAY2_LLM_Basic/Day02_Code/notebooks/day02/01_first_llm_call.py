@@ -43,7 +43,7 @@ from databricks_openai import DatabricksOpenAI
 client = DatabricksOpenAI()
 
 response = client.chat.completions.create(
-    model="databricks-meta-llama-3-1-8b-instruct",
+    model="databricks-gpt-oss-20b",
     messages=[
         {"role": "system", "content": "You are a helpful assistant for Quickkart."},
         {"role": "user", "content": "In one sentence, what is quick commerce?"},
