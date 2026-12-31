@@ -20,3 +20,25 @@ restartPyhon()
 to Students
 --------------
 Aap aur kyaa expect karte hai, i will add that into this course 
+
+
+Day 2 
+-------
+LLM ke ek pdf ?
+
+Day wise 
+ --> concepts pdf
+       * it will have concepts , theory, explanation with images, clear steps
+  	   
+ --> steps pdf : same as previous which we were generating just that remove the 
+   concepts from there , 
+Aur alag alag pdf , bcoz har cheez apne aap main hi bahut important hai 
+data enginnering ke presepective se compare mut karo 
+
+PDFS 
+-----
+1. LLM  
+2. Tokens and the context Window 
+3. Temperature
+4. Cost and latency 
+5, 6, 7, 8 each pdf sepearte pdf 
