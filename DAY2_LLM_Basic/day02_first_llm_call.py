@@ -104,7 +104,12 @@ response = client.chat.completions.create(
     model=MODEL,
     messages=[{"role": "user", "content": question}],
 )
-print(response.choices[0].message.content)
+
+
+from IPython.display import Markdown, display
+
+answer = response.choices[0].message.content
+display(Markdown(answer))
 
 # COMMAND ----------
 
