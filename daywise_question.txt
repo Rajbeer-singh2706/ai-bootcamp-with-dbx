@@ -42,3 +42,13 @@ PDFS
 3. Temperature
 4. Cost and latency 
 5, 6, 7, 8 each pdf sepearte pdf 
+
+
+Removed topics (later i will add these ) 
+-----------------------------------------
+ADVANCED TOPICS (not in this free course, planned for a later paid course)
+- Advanced RAG: reranking, query rewriting, agentic RAG
+- Advanced agents: long-term memory with Lakebase, retries and timeouts, Agent Bricks
+- MCP: connecting to outside servers with sign-in
+- Production: Declarative Automation Bundles, CI/CD, prompt registry, advanced monitoring, cost tuning
+- Lakeflow pipelines and fine-tuning
